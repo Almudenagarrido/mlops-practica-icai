@@ -55,6 +55,9 @@ jobs:
   deploy-to-gke:
     needs: train-and-report
     runs-on: ubuntu-latest
+    # FIX: make kubectl authenticate with the service account credentials (ADC)
+    env:
+      CLOUDSDK_CONTAINER_USE_APPLICATION_DEFAULT_CREDENTIALS: true
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3
