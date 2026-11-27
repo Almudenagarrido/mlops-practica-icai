@@ -1,4 +1,4 @@
-﻿apiVersion: apps/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mlops-api-deployment
@@ -18,4 +18,5 @@ spec:
       - name: mlops-api
         image: gcr.io/project-c6924275-1d5c-49cb-b1b/mlops-api:latest
         ports:
-        - containerPort: 5000
+        - name: metrics
+          containerPort: 5000
